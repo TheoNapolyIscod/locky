@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une prestation{% endblock %}
+
+{% block body %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 3rem auto;
+        padding: 2rem;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .form-container h1 {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 1.2rem;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 0.6rem 0.7rem;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    .btn-submit {
+        margin-top: 1.5rem;
+        padding: 0.6rem 1.2rem;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        background: #1e4ed8;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 1rem;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Ajouter une prestation</h1>
+
+    {{ form_start(form) }}
+
+        {% for field in form %}
+            <div class="form-group">
+                {{ form_label(field) }}
+                {{ form_widget(field) }}
+                {{ form_errors(field) }}
+            </div>
+        {% endfor %}
+
+        <button class="btn-submit">Ajouter</button>
+
+    {{ form_end(form) }}
+
+    <a class="back-link" href="{{ path('app_home') }}">← Retour à l’accueil</a>
+</div>
+{% endblock %}

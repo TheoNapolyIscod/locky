@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ prestation.name }}{% endblock %}
+
+{% block body %}
+<div style="margin: 2rem">
+
+    <h1>{{ prestation.name }}</h1>
+
+    <p class="muted">
+        Créée le {{ prestation.createdAt|date('d/m/Y') }}
+    </p>
+
+    <p><strong>Extrait :</strong> {{ prestation.excerpt }}</p>
+
+    <p><strong>Description :</strong></p>
+    <p>{{ prestation.description }}</p>
+
+    <p>
+        <strong>Rémunération :</strong>
+        {{ prestation.price }} €
+    </p>
+
+    <p>
+        <strong>Téléphone :</strong>
+        {{ prestation.phone }}
+    </p>
+
+    <a href="{{ path('app_home') }}">← Retour à l’accueil</a>
+
+</div>
+{% endblock %}

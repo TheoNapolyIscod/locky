@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<style>
+    .home-container {
+        display: flex;
+        gap: 40px;
+        margin: 2rem;
+    }
+
+    .left {
+        width: 70%;
+    }
+
+    .right {
+        width: 30%;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        vertical-align: top;
+    }
+
+    th {
+        text-align: left;
+        background: #f5f5f5;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+
+    .muted {
+        color: #777;
+        font-size: 0.9em;
+    }
+</style>
+
+<div class="home-container">
+
+    {# -------- Partie gauche : Prestations -------- #}
+    <div class="left">
+        <h2>Les dernières demandes de prestation</h2>
+
+        {% if prestations is empty %}
+            <p>Aucune prestation pour le moment.</p>
+        {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date de la demande</th>
+                        <th>Nom</th>
+                        <th>Extrait</th>
+                        <th>Rémunération</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prestation in prestations %}
+                        <tr>
+                            <td>{{ prestation.createdAt|date('d/m/Y') }}</td>
+                            <td>{{ prestation.name }}</td>
+                            <td>{{ prestation.excerpt }}</td>
+                            <td>{{ prestation.price ?? '—' }} €</td>
+                            <td>
+                                <a
+                                    href="{{ path('app_prestation_show', { id: prestation.id }) }}"
+                                    class="btn"
+                                >
+                                    Voir
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+
+    {# -------- Partie droite : Dernier utilisateur -------- #}
+    <div class="right">
+        <h3>Bienvenue au dernier utilisateur inscrit</h3>
+
+        {% if lastUser %}
+            <p>
+                <strong>{{ lastUser.firstName }} {{ lastUser.lastName }}</strong>
+            </p>
+            <p class="muted">
+                Inscrit le {{ lastUser.registeredAt|date('d/m/Y') }}
+            </p>
+        {% else %}
+            <p>Aucun utilisateur inscrit.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
